@@ -14,7 +14,7 @@ import { startMusic, stopMusic } from './music';
 
 // ---------- Contest wording (edit here) ----------
 
-const VOTING_OPENS = 'Monday, December 7 at 10 am';
+const VOTING_OPENS = 'Monday, December 7 at 12 pm (noon)';
 const VOTING_CLOSES = 'Tuesday, December 8 at 10 am, just before the Holiday Coffee';
 const ADMIN_KEY = import.meta.env.VITE_DOORS_ADMIN_KEY;
 
