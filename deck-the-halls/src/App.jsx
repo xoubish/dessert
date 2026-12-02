@@ -505,9 +505,6 @@ const DoorCard = ({ door, index, picked, commentCount, onClick }) => (
       {door.imageData
         ? <img src={door.imageData} alt={door.title} loading="lazy" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
         : <div className="w-full h-full flex items-center justify-center italic opacity-50">no photo</div>}
-      <div className="absolute top-2 left-2 px-2 py-0.5 rounded text-xs tracking-[0.2em]" style={{ background: C.cream, color: C.ink }}>
-        N<sup>o</sup> {doorNo(index)}
-      </div>
       {picked && (
         <div className="absolute top-2 right-2 px-2 py-0.5 rounded text-xs flex items-center gap-1 font-semibold" style={{ background: C.gold, color: C.ink }}>
           <Check size={12} /> Your pick
@@ -582,7 +579,6 @@ const DoorPage = ({ door, index, position, total, phase, myVote, myPick, comment
         )}
 
         <div className="p-5 md:p-8">
-          <div className="text-xs tracking-[0.25em] uppercase opacity-60 mb-1">Door N<sup>o</sup> {doorNo(index)}</div>
           <h1 className="text-3xl md:text-4xl font-semibold leading-tight mb-6 break-words">{door.title}</h1>
 
           {/* Vote */}
@@ -686,7 +682,7 @@ const RulesPage = ({ onBack }) => {
   const rules = [
     ['One vote per device', 'Pick the one door you love most. Changed your mind? Open another door and move your vote there, any time while voting is open.'],
     ['About that "per device"', 'We count devices, not people. If you are dedicated enough to round up extra phones and laptops to vote again, we salute your holiday spirit and will let it slide.'],
-    ['Everyone sees a different order', 'The doors are shuffled into a random order for each device, so no door gets extra attention just for being listed first. The number on each door stays the same for everyone.'],
+    ['Everyone sees a different order', 'The doors are shuffled into a random order for each device, so no door gets extra attention just for being listed first.'],
     ['Totals stay secret', 'Nobody sees vote counts while voting is open, so every door gets a fair look. The Audience Favorite is revealed on this page once voting closes.'],
     ['Comment on anything', 'Leave a comment on as many doors as you like, with your name or anonymously. Comments show up right away and do not count as votes. Keep it kind; unkind comments get removed.'],
     ['When', `Voting opens ${VOTING_OPENS} and closes ${VOTING_CLOSES}.`],
@@ -749,7 +745,7 @@ const ResultsPage = ({ doors, votes, onBack, onOpen }) => {
             <div className="p-5 text-center">
               <Trophy size={28} className="mx-auto mb-2" style={{ color: C.gold }} />
               <div className="text-2xl font-semibold leading-tight break-words">{w.title}</div>
-              <div className="mt-1 opacity-70">{w.count} {w.count === 1 ? 'vote' : 'votes'} · Door N<sup>o</sup> {doorNo(w.index)}</div>
+              <div className="mt-1 opacity-70">{w.count} {w.count === 1 ? 'vote' : 'votes'}</div>
             </div>
           </button>
         ))}
