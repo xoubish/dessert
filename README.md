@@ -97,3 +97,34 @@ src/
   firebase.js           Firebase init from VITE_* env vars
   index.css             Tailwind directives
 ```
+
+## Deck the Halls (door decorating contest)
+
+A second site built from this repo, in [`deck-the-halls/`](./deck-the-halls). It shares `package.json`, `.env.local` and `src/firebase.js` with the bake-off, uses the same Firebase project, and keeps its data in separate collections so the bake-off is untouched.
+
+- Each device gets one vote for one door, and can move it while voting is open.
+- Anyone can comment on any door, with or without a name.
+- Vote totals are hidden until voting is closed; then the winner and runners-up are shown.
+- Voting has three states, set from the admin page: not yet open, open, closed.
+- A "Play carols" button plays public-domain carols synthesized in the browser (no audio files).
+
+```bash
+npm run dev:doors      # local dev
+npm run deploy:doors   # build to dist-doors/ and deploy to the deckthehalls hosting target
+```
+
+One-time setup:
+
+1. Add `VITE_DOORS_ADMIN_KEY=<something only you know>` to `.env.local`. The admin page is at `?admin=<that value>`.
+2. Create the hosting site: `npx firebase hosting:sites:create ipac-deckthehalls --project ipac-bakeoff`. If that name is taken, pick another and update the `deckthehalls` target in [`.firebaserc`](./.firebaserc).
+3. Firestore rules must allow reads and writes on `doors`, `doorVotes`, `doorComments` and `settings`.
+
+`npm run deploy` still deploys only the bake-off (hosting target `bakeoff`).
+
+The dates shown on the rules page are constants at the top of [`deck-the-halls/src/App.jsx`](./deck-the-halls/src/App.jsx).
+
+Data model:
+- `doors/{id}` — `{ id, title, imageData, createdAt }` (portrait JPEG data URL, max 1200px)
+- `doorVotes/{voterId}` — `{ voterId, doorId, votedAt }` (one document per device)
+- `doorComments/{id}` — `{ id, doorId, voterId, name, text, createdAt }`
+- `settings/doorVoting` — `{ phase: 'upcoming' | 'open' | 'closed' }`

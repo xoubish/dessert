@@ -1,0 +1,35 @@
+@import "tailwindcss";
+
+body {
+  margin: 0;
+  background: #0b2a1f;
+}
+
+/* ---- Snow ---- */
+@keyframes dth-fall {
+  0%   { transform: translate3d(0, -10vh, 0); }
+  100% { transform: translate3d(var(--drift, 20px), 110vh, 0); }
+}
+.dth-flake {
+  position: fixed;
+  top: 0;
+  color: #fff;
+  pointer-events: none;
+  user-select: none;
+  animation: dth-fall linear infinite;
+  will-change: transform;
+}
+
+/* ---- String lights ---- */
+@keyframes dth-twinkle {
+  0%, 100% { opacity: 1; filter: brightness(1.15); }
+  50%      { opacity: 0.45; filter: brightness(0.8); }
+}
+.dth-bulb {
+  animation: dth-twinkle 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dth-flake { display: none; }
+  .dth-bulb { animation: none; }
+}

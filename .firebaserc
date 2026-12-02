@@ -1,5 +1,17 @@
 {
   "projects": {
     "default": "ipac-bakeoff"
+  },
+  "targets": {
+    "ipac-bakeoff": {
+      "hosting": {
+        "bakeoff": [
+          "ipac-bakeoff"
+        ],
+        "deckthehalls": [
+          "ipac-deckthehalls"
+        ]
+      }
+    }
   }
 }
